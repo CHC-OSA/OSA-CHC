@@ -62,8 +62,12 @@ function doPost(e) {
     const bytes = Utilities.base64Decode(String(data.fileData));
     if (bytes.length > MAX_BYTES) return reject_("invalid_fields", ["file"]);
 
-    // The website resends an upload with the same id when it gets no answer; the id keeps that to one file.
+    // The website resends an upload with the same id when it gets no answer or a server error.
+    // Two cache entries keep that to one file and one row:
+    // - fileKey remembers the saved file, so a resend after a failed sheet write reuses it instead of saving a copy;
+    // - sentKey marks the upload done, and is set only after the row is saved, so that resend still writes the row.
     const sentKey = data.submissionId ? "rcpt:" + clean_(data.submissionId).slice(0, 64) : "";
+    const fileKey = sentKey ? sentKey + ":file" : "";
     const cache = CacheService.getScriptCache();
 
     const lock = LockService.getScriptLock();
@@ -71,11 +75,14 @@ function doPost(e) {
     try {
       if (sentKey && cache.get(sentKey)) return json_({ ok: true });
 
-      // e.g. "26002 — S. Kumar — 20261110-143005.pdf"
-      const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyyMMdd-HHmmss");
-      const fileName = values.referenceNo + " — " + values.name + " — " + stamp + "." + ext;
-      values.fileUrl = getFolder_().createFile(Utilities.newBlob(bytes, data.mimeType, fileName)).getUrl();
-      if (sentKey) cache.put(sentKey, "1", CACHE_SECONDS);
+      values.fileUrl = fileKey ? cache.get(fileKey) : null;
+      if (!values.fileUrl) {
+        // e.g. "26002 — S. Kumar — 20261110-143005.pdf"
+        const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyyMMdd-HHmmss");
+        const fileName = values.referenceNo + " — " + values.name + " — " + stamp + "." + ext;
+        values.fileUrl = getFolder_().createFile(Utilities.newBlob(bytes, data.mimeType, fileName)).getUrl();
+        if (fileKey) cache.put(fileKey, values.fileUrl, CACHE_SECONDS);
+      }
 
       const sheet = getSheet_();
       const row = [new Date()].concat(FIELDS.map((f) => (f[0] === "fileUrl" ? values.fileUrl : asText_(values[f[0]]))));
@@ -84,6 +91,7 @@ function doPost(e) {
       // Sheets may show only the date; set the format so the time shows too (in the spreadsheet's time zone).
       range.getCell(1, 1).setNumberFormat("dd/mm/yyyy hh:mm:ss");
       SpreadsheetApp.flush();
+      if (sentKey) cache.put(sentKey, "1", CACHE_SECONDS);
     } finally {
       lock.releaseLock();
     }
