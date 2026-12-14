@@ -20,10 +20,10 @@ export const BUILDING = {
 // have cents; `updatedOn` is the snapshot date as YYYY-MM-DD and is shown under the totals.
 // donations + interest = total funds; total funds - spent = balance in hand.
 export const FUNDS = {
-  donations: 70377777.22,
-  interest: 8872609.06, // savings and fixed-deposit interest, after withholding tax
-  spent: 25988544.56,
-  updatedOn: "2026-10-27",
+  donations: 70857776.22,
+  interest: 9014776.98, // savings and fixed-deposit interest, after withholding tax
+  spent: 38984566.47,
+  updatedOn: "2026-12-07",
 };
 
 // Committees appointed for the building project, in the order the committee sent them.
@@ -126,8 +126,6 @@ export const PHASES = [
     scope: { classrooms: 9, staircases: 1, washrooms: 3 },
     bays: [1, 2, 3],
     funded: 9,
-    // The second floor (இரண்டாம் மாடி) has not been started yet; the first floor is under construction.
-    floorConstruction: { 2: "pending" },
     updateCaptions: {},
   },
   {
