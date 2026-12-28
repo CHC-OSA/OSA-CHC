@@ -51,7 +51,7 @@
 .apply-help.join-help { width: fit-content; max-width: 100%; margin: 24px auto 0; border-style: solid; border-color: var(--color-border); }
 
 /* — receipt upload — */
-.receipt-page { display: grid; gap: 20px; }
+.receipt-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .receipt-guide { padding: 28px; }
 .receipt-guide .apply-section-head { margin-bottom: 20px; }
 .receipt-guide .apply-process li { font-size: 14.5px; }
@@ -68,6 +68,7 @@
   border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent);
   border-radius: var(--radius-md);
 }
+.receipt-warning span { min-width: 0; overflow-wrap: anywhere; }
 .receipt-warning svg { flex: none; margin-top: 4px; font-size: 18px; }
 .receipt-guide-note { margin: 14px 0 0; font-size: 13.5px; color: var(--color-text-muted); }
 .receipt-guide-note a { font-weight: 600; }
