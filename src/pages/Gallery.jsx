@@ -5,7 +5,7 @@ import { GALLERY_PHOTOS } from "../data/gallery";
 export default function Gallery() {
   return (
     <>
-      <PageHero eyebrow="படத்தொகுப்பு" title="நினைவலைகள்" />
+      <PageHero title="படத்தொகுப்பு" />
       <div className="container page-body">
         <div className="grid-3">
           {GALLERY_PHOTOS.map((album) => (
