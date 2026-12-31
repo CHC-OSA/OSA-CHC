@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
 import Icon from "../ui/Icon";
 
-// `compact` is for pages with no cards below the banner.
+// `compact` is for pages with nothing below the heading.
 export default function PageHero({ eyebrow, title, lead, back, compact = false, children }) {
   return (
     <header className={`page-hero${compact ? " page-hero-compact" : ""}`}>

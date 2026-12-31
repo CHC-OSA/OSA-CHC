@@ -66,17 +66,13 @@ figcaption {
 
 /* — text utilities — */
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  display: block;
+  margin-bottom: 8px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0;
   color: var(--color-accent-500);
 }
-.eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: currentColor; }
-.eyebrow-gold { color: var(--color-accent-2-700); }
 
 .lead {
   font-size: 17px;

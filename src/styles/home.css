@@ -8,21 +8,7 @@
   gap: var(--home-space);
 }
 .home-intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-.home-school {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--color-accent);
-  font-weight: 700;
-}
-.home-school::before, .home-news h2::after {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--color-accent-2);
-}
+.home-school { margin: 0; color: var(--color-accent); font-weight: 700; }
 .home h1 {
   font-size: clamp(29px, 3.35vw, 42px);
   line-height: 1.38;
@@ -45,16 +31,24 @@
 .home-actions a:not(.btn):hover { background: var(--color-accent-200); }
 .home .link-arrow, .home-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* The caption and controls sit outside the photograph. */
-.campus img {
-  width: 100%;
+/* Photo slider: the photos sit side by side in the frame and move across it. */
+.campus {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  background: var(--color-muted-bg);
   border-radius: var(--radius-feature);
   box-shadow: var(--shadow-md);
 }
-.campus figcaption { display: flex; align-items: center; gap: 10px; margin: 14px 2px 0; font-size: 14px; }
-.campus figcaption span { flex: 1; overflow-wrap: anywhere; }
+.campus img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+.campus-controls { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 8px; }
 .campus button {
   display: grid;
   place-items: center;
@@ -84,7 +78,6 @@
 .home-date { margin: 0 0 8px; color: var(--color-text-muted); font-size: 14px; font-weight: 500; }
 .home-news { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .home-news h2 { margin: 0 0 4px; }
-.home-news h2::after { margin-top: 12px; }
 .home-news article { padding-block: 22px; }
 .home-news article + article { border-top: 1px solid var(--color-border); }
 .home-news h3 a, .home-event { color: var(--color-accent-800); }
@@ -98,7 +91,7 @@
   .home-intro, .home-building, .home-news { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .home-news { gap: 36px; }
   .home-intro .lead { font-size: 16px; }
-  .campus img { aspect-ratio: 16 / 9; }
+  .campus { aspect-ratio: 16 / 9; }
   .home-event { gap: 14px; }
   .home-event img { aspect-ratio: 4 / 3; }
   .home h3 { font-size: 16px; }

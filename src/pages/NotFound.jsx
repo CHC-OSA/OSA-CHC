@@ -10,7 +10,7 @@ export default function NotFound() {
       compact
     >
       <div className="page-hero-actions">
-        <Button as="link" to="/" variant="light">
+        <Button as="link" to="/">
           முகப்புக்குத் திரும்பவும்
         </Button>
       </div>

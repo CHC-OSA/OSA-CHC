@@ -44,8 +44,8 @@ export default function Home() {
 
       <section className="home-building">
         <img
-          src={latest?.update.photos[0] ?? BUILDING.image}
-          alt={latest ? `கட்டுமானப் பணிகள் — ${latest.phase.title}` : "கட்டடத்தின் மாதிரித் தோற்றம்"}
+          src={BUILDING.image}
+          alt="புதிய மூன்று மாடிக் கட்டடத்தின் மாதிரித் தோற்றம்"
           loading="lazy"
         />
         <div>
