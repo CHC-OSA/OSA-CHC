@@ -1,5 +1,3 @@
-import { Clock01Icon, Flag02Icon, Target02Icon, ViewIcon } from "@hugeicons/core-free-icons";
-import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import PlaceholderImage from "../components/ui/PlaceholderImage";
 import TimelineRow from "../components/ui/TimelineRow";
@@ -43,21 +41,11 @@ export default function About() {
 
         <div className="grid-2">
           <section className="panel">
-            <h2 className="panel-title">
-              <span className="icon-badge" aria-hidden="true">
-                <Icon icon={ViewIcon} />
-              </span>
-              தூரநோக்கு
-            </h2>
+            <h2 className="panel-title">தூரநோக்கு</h2>
             <blockquote className="vm-quote">&ldquo;அதி சிறந்த பாடசாலையாக உயர்த்துவதற்கான உச்சமான ஒத்துழைப்பு&rdquo;</blockquote>
           </section>
           <section className="panel">
-            <h2 className="panel-title">
-              <span className="icon-badge" aria-hidden="true">
-                <Icon icon={Target02Icon} />
-              </span>
-              பணிக்கூற்று
-            </h2>
+            <h2 className="panel-title">பணிக்கூற்று</h2>
             <p className="prose">
               பழைய மாணவர், ஆசிரியர் உறவை வளர்ப்பதனூடாக வாண்மைத்துவ ஆலோசனைகளையும் உதவிகளையும் வழங்கி, ஒருங்கிணைந்து பாடசாலையை வளர்த்தல்.
             </p>
@@ -65,12 +53,7 @@ export default function About() {
         </div>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={Flag02Icon} />
-            </span>
-            நோக்கங்கள்
-          </h2>
+          <h2 className="panel-title">நோக்கங்கள்</h2>
           <ol className="objectives">
             {OBJECTIVES.map((item) => (
               <li key={item.n}>
@@ -82,12 +65,7 @@ export default function About() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={Clock01Icon} />
-            </span>
-            வரலாற்றுக் காலவரிசை
-          </h2>
+          <h2 className="panel-title">வரலாற்றுக் காலவரிசை</h2>
           <div className="grid-3">
             {MILESTONES.map((milestone) => (
               <TimelineRow key={milestone.year} year={milestone.year} text={milestone.text} />

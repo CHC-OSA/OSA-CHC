@@ -1,6 +1,4 @@
 import { useParams } from "react-router";
-import { Clock01Icon } from "@hugeicons/core-free-icons";
-import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import PlaceholderImage from "../components/ui/PlaceholderImage";
 import DevelopmentTimeline from "../components/developments/DevelopmentTimeline";
@@ -30,12 +28,7 @@ export default function DevelopmentDetail() {
         </figure>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={Clock01Icon} />
-            </span>
-            அபிவிருத்திக் காலவரிசை
-          </h2>
+          <h2 className="panel-title">அபிவிருத்திக் காலவரிசை</h2>
           <DevelopmentTimeline entries={development.timeline} />
         </section>
       </div>

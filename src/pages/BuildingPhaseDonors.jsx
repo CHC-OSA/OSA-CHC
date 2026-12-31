@@ -1,6 +1,4 @@
 import { useParams } from "react-router";
-import { CharityIcon } from "@hugeicons/core-free-icons";
-import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import DonorList from "../components/building/DonorList";
 import { DONOR_LISTS_PUBLISHED, getDonorsByPhase, getPhaseById } from "../data/building";
@@ -27,12 +25,7 @@ export default function BuildingPhaseDonors() {
 
       <div className="container page-body">
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={CharityIcon} />
-            </span>
-            {phase.title} — நன்கொடையாளர் பட்டியல்
-          </h2>
+          <h2 className="panel-title">{phase.title} — நன்கொடையாளர் பட்டியல்</h2>
           {DONOR_LISTS_PUBLISHED && donors.length > 0 ? (
             <DonorList donors={donors} />
           ) : (

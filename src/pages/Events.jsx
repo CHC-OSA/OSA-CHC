@@ -5,9 +5,9 @@ import { EVENTS } from "../data/events";
 export default function Events() {
   return (
     <>
-      <PageHero eyebrow="நிகழ்வுகளும் செய்திகளும்" title="அண்மைய நிகழ்வுகள்" />
+      <PageHero title="சங்க நிகழ்வுகள்" />
       <div className="container page-body">
-        <div className="grid-3">
+        <div className="news-list">
           {EVENTS.map((event) => (
             <EventCardWithPhoto key={event.id} event={event} />
           ))}

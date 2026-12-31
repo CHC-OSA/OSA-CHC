@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import { ArrowRight02Icon, Camera01Icon, CharityIcon, CraneIcon, DashboardSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import Button from "../components/ui/Button";
@@ -29,7 +29,7 @@ export default function BuildingPhase() {
 
   return (
     <>
-      <PageHero back={BACK} eyebrow={`கட்டம் ${phase.id}`} title={phase.title} lead={phase.summary}>
+      <PageHero back={BACK} title={phase.title} lead={phase.summary}>
         <div className="page-hero-chips">
           <span className={phase.status === "ongoing" ? "chip chip-gold" : "chip"}>{PHASE_STATUS_LABELS[phase.status]}</span>
           {phase.donationsOpen && <span className="chip chip-gold">முன்பதிவுகள் ஏற்றுக்கொள்ளப்படுகின்றன</span>}
@@ -38,12 +38,7 @@ export default function BuildingPhase() {
 
       <div className="container page-body page-stack">
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={CraneIcon} />
-            </span>
-            இக்கட்டத்தில் அமைக்கப்படுபவை
-          </h2>
+          <h2 className="panel-title">இக்கட்டத்தில் அமைக்கப்படுபவை</h2>
           <ul className="scope-list">
             {scope.map((item) => (
               <li key={item.label}>
@@ -54,12 +49,7 @@ export default function BuildingPhase() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={DashboardSquare01Icon} />
-            </span>
-            வகுப்பறைகளின் தற்போதைய நிலை
-          </h2>
+          <h2 className="panel-title">வகுப்பறைகளின் தற்போதைய நிலை</h2>
           <div className="build-summary">
             <ProgressBar label="கட்டுமானம் பூர்த்தியான வகுப்பறைகள்" value={stats.completed} total={stats.total} />
             <ProgressBar label="நிதி அனுசரணை உறுதி செய்யப்பட்ட வகுப்பறைகள்" value={stats.booked} total={stats.total} />
@@ -68,22 +58,12 @@ export default function BuildingPhase() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={Camera01Icon} />
-            </span>
-            கட்டுமானப் பணிகளின் புகைப்படங்கள்
-          </h2>
+          <h2 className="panel-title">கட்டுமானப் பணிகளின் புகைப்படங்கள்</h2>
           <SiteUpdates updates={getSiteUpdates(phase.id)} />
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={CharityIcon} />
-            </span>
-            நன்கொடைகள்
-          </h2>
+          <h2 className="panel-title">நன்கொடைகள்</h2>
           {phase.donationsOpen && (
             <p className="build-note">
               இக்கட்டத்திற்கான நிதிப்பங்களிப்பு முன்பதிவுகள் தற்போது ஏற்றுக்கொள்ளப்படுகின்றன. முன்பதிவு நடவடிக்கைகள் யாவும் சங்கத்தின் பொறுப்புக் குழுக்களினால் நேரடியாக முன்னெடுக்கப்படுகின்றன. மேலதிக விபரங்களுக்கு{" "}

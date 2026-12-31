@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight02Icon, DashboardSquare01Icon, MoneyBag02Icon, School01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import PlaceholderImage from "../components/ui/PlaceholderImage";
@@ -16,26 +16,15 @@ export default function Building() {
 
   return (
     <>
-      <PageHero eyebrow="கட்டுமானத் திட்டம்" title={BUILDING.title} lead={BUILDING.lead}>
-        <div className="page-hero-chips">
-          <span className="chip chip-gold">3 மாடிகள்</span>
-          <span className="chip">{stats.total} வகுப்பறைகள்</span>
-          <span className="chip">{PHASES.length} கட்டங்கள்</span>
-        </div>
-      </PageHero>
+      <PageHero title={BUILDING.title} lead={BUILDING.lead} />
 
       <div className="container page-body page-stack">
-        <figure className="media-rounded" style={{ margin: 0, boxShadow: "var(--shadow-md)" }}>
+        <figure className="media-rounded">
           <PlaceholderImage aspectRatio="16/9" caption="கட்டடத்தின் மாதிரித் தோற்றம்" src={BUILDING.image} alt="புதிய மூன்று மாடிக் கட்டடத்தின் மாதிரித் தோற்றம்" />
         </figure>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={School01Icon} />
-            </span>
-            திட்டம் பற்றிய அறிமுகம்
-          </h2>
+          <h2 className="panel-title">திட்டம் பற்றிய அறிமுகம்</h2>
           {BUILDING.overview.map((paragraph) => (
             <p key={paragraph} className="build-note">
               {paragraph}
@@ -47,22 +36,12 @@ export default function Building() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={MoneyBag02Icon} />
-            </span>
-            நிதி நிலைமை
-          </h2>
+          <h2 className="panel-title">நிதி நிலைமை</h2>
           <FundSummary funds={FUNDS} />
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={DashboardSquare01Icon} />
-            </span>
-            வகுப்பறைகளின் தற்போதைய நிலை
-          </h2>
+          <h2 className="panel-title">வகுப்பறைகளின் தற்போதைய நிலை</h2>
           <div className="build-summary">
             <ProgressBar label="கட்டுமானம் பூர்த்தியான வகுப்பறைகள்" value={stats.completed} total={stats.total} />
             <ProgressBar label="நிதி அனுசரணை உறுதி செய்யப்பட்ட வகுப்பறைகள்" value={stats.booked} total={stats.total} />
@@ -82,12 +61,7 @@ export default function Building() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={UserGroupIcon} />
-            </span>
-            செயற்திட்ட குழுக்கள்
-          </h2>
+          <h2 className="panel-title">செயற்திட்ட குழுக்கள்</h2>
           <p className="build-note">இக் கட்டுமான செயற்திட்டத்தினை முன்னெடுத்துச் செல்வதில் பின்வரும் குழுக்கள் செயற்பட்டுவருகின்றன.</p>
           <CommitteeList coordinator={PROJECT_COORDINATOR} committees={COMMITTEES} />
         </section>

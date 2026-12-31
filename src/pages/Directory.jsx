@@ -1,4 +1,4 @@
-import { UserGroupIcon, UserIcon } from "@hugeicons/core-free-icons";
+import { UserIcon } from "@hugeicons/core-free-icons";
 import Icon from "../components/ui/Icon";
 import PageHero from "../components/layout/PageHero";
 import Card from "../components/ui/Card";
@@ -46,12 +46,7 @@ export default function Directory() {
 
       <div className="container page-body page-stack">
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={UserGroupIcon} />
-            </span>
-            நிர்வாகக் குழு
-          </h2>
+          <h2 className="panel-title">நிர்வாகக் குழு</h2>
           <div className="people">
             {COMMITTEE.map((member) => (
               <div key={member.id} className="person">
@@ -66,12 +61,7 @@ export default function Directory() {
         </section>
 
         <section className="panel">
-          <h2 className="panel-title">
-            <span className="icon-badge" aria-hidden="true">
-              <Icon icon={UserIcon} />
-            </span>
-            உறுப்பினர்கள்
-          </h2>
+          <h2 className="panel-title">உறுப்பினர்கள்</h2>
           <ol className="members">
             {MEMBERS.map((member, index) => (
               <li key={member.id}>

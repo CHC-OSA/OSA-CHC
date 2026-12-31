@@ -18,7 +18,7 @@ const LINKS = [
   { to: "/contact", label: "தொடர்பு" },
 ];
 
-// Promoted like the CTA: shown as its own gold pill in the bar instead of among the plain links.
+// Promoted like the CTA: shown as its own gold link in the bar instead of among the plain links.
 const PROMO = { to: "/building", label: "புதிய கட்டடத் தொகுதி" };
 
 function NavDropdown({ item, onNavigate }) {
@@ -113,7 +113,7 @@ export default function Nav() {
           {PROMO.label}
         </NavLink>
         {/* Phones: the bar has no room for the CTA, so it moves into the menu (see .nav-cta-menu). */}
-        <Button as="link" to="/join" pill className="nav-cta-menu" onClick={() => setOpen(false)}>
+        <Button as="link" to="/join" className="nav-cta-menu" onClick={() => setOpen(false)}>
           உறுப்பினர் பதிவு
         </Button>
       </div>
@@ -122,7 +122,7 @@ export default function Nav() {
         {PROMO.label}
       </NavLink>
 
-      <Button as="link" to="/join" pill className="nav-cta" onClick={() => setOpen(false)}>
+      <Button as="link" to="/join" className="nav-cta" onClick={() => setOpen(false)}>
         உறுப்பினர் பதிவு
       </Button>
     </nav>

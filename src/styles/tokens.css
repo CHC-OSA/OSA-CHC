@@ -1,15 +1,15 @@
 /* Design tokens — CHC crest/tie palette (royal blue + yellow). Archivo covers Latin and
    numerals; Tamil glyphs fall through to Noto Sans Tamil. */
 :root {
-  --color-bg: #f5f4f3;
+  --color-bg: color-mix(in srgb, var(--color-accent-100) 30%, var(--color-card));
   --color-surface: #eae9e9;
   --color-card: #ffffff;
-  --color-text: #201e1d;
-  --color-text-muted: color-mix(in srgb, var(--color-text) 64%, transparent);
+  --color-text: color-mix(in srgb, var(--color-accent-900) 60%, var(--color-neutral-800));
+  --color-text-muted: color-mix(in srgb, var(--color-text) 74%, transparent);
   --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
-  --color-border: #e4e1e1;
-  --color-border-strong: #cfcaca;
-  --color-muted-bg: #f4f3f3;
+  --color-border: color-mix(in srgb, var(--color-accent-800) 11%, var(--color-card));
+  --color-border-strong: color-mix(in srgb, var(--color-accent-800) 26%, var(--color-card));
+  --color-muted-bg: color-mix(in srgb, var(--color-accent-100) 65%, var(--color-card));
 
   --color-neutral-100: #f8f4f4;
   --color-neutral-200: #eae7e7;
@@ -60,11 +60,12 @@
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-lg: 18px;
+  --radius-feature: clamp(18px, 2.2vw, 28px);
 
-  --shadow-sm: 0 1px 2px rgb(32 30 29 / 0.06);
-  --shadow-md: 0 1px 2px rgb(32 30 29 / 0.04), 0 12px 32px -18px rgb(32 30 29 / 0.28);
-  --shadow-lg: 0 2px 4px rgb(32 30 29 / 0.04), 0 24px 48px -20px rgb(32 30 29 / 0.32);
+  --shadow-sm: 0 2px 6px rgb(13 31 78 / 0.04), 0 8px 24px rgb(13 31 78 / 0.035);
+  --shadow-md: 0 4px 8px rgb(13 31 78 / 0.04), 0 16px 36px -16px rgb(13 31 78 / 0.20);
+  --shadow-lg: 0 4px 12px rgb(13 31 78 / 0.06), 0 18px 44px -12px rgb(13 31 78 / 0.17);
 
-  --nav-offset: 76px; /* floating nav height + top gap; page heroes pad below it */
+  --nav-offset: 76px; /* fixed navigation height; page heroes pad below it */
 }
