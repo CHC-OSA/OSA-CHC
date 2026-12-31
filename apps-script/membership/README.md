@@ -46,6 +46,17 @@ When a change adds questions or an applicant type, deploy the script **before** 
 accepts submissions from the old site, but the old script rejects answers it doesn't know about
 (e.g. a teacher application, which has no occupation).
 
+## Duplicates
+
+Each NIC number can apply once, whatever name is typed and in whichever tab. The old and new formats of the same NIC
+(`853400937V` and `198534000937`) count as one. The script compares with the rows in this spreadsheet only, so leave the
+rows here even after copying them to another sheet. To let someone apply again, delete their row.
+
+## Numbers and text
+
+The admission number, years and grades are saved as numbers. Leading zeros in an admission number are therefore dropped.
+NIC and phone numbers stay text, so their zeros are kept. Rows saved by earlier versions of the script still hold text.
+
 ## If submissions fail
 
 Open the script (**Extensions → Apps Script**) and click **Executions** in the left sidebar. Each submission is a `doPost` row;
@@ -53,8 +64,8 @@ click a row to see what it logged.
 
 - **Completed, with a warning** such as `invalid_fields: phone`: the script refused the answers. Usually the deployed
   script is older than the website, so deploy a new version (see above).
-- **Completed, with the warning `duplicate: name, nic`**: one of the tabs already has an application with that full
-  name and NIC number, so the applicant was told it was received and no second row was added.
+- **Completed, with the warning `duplicate: nic`**: one of the tabs already has an application with that NIC number,
+  so the applicant was told it was received and no second row was added. See [Duplicates](#duplicates).
 - **Completed, with an error**: something went wrong on Google's side. The website retries once by itself.
 - **A notification email didn't arrive** but the row is in the sheet: Google limits how many emails a script can send
   per day (100 for a free Gmail account). The application is still saved; the log says the email was skipped.

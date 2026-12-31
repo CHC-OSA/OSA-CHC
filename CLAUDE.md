@@ -148,7 +148,9 @@ Follow `CONTENT_GUIDE.md`. On top of that:
   - Teachers give their period of service instead of occupation and admission/grade details.
   - Example values in the fields (sample names, numbers, emails) were removed on purpose; do not
     add them back. Hints such as "(இருப்பின் மட்டும்)" on optional fields stay.
-  - A repeat application (same full name and NIC) is not saved again.
+  - One application per NIC, whatever name is typed, across both tabs. The old and new formats of the same
+    NIC count as one. One receipt per NIC and per reference number (`apps-script/receipts/Code.gs`).
+  - Admission number, years and grades are saved in the sheet as numbers; NIC and phone stay text.
 - The sheet holds NIC numbers and addresses. Never put real applicant data in code, logs or commits.
 
 ## Work in progress (as of 2026-10-11)

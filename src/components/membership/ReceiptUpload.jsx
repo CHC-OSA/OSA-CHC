@@ -5,6 +5,7 @@ import Icon from "../ui/Icon";
 import Field from "../ui/Field";
 import Button from "../ui/Button";
 import { CONTACT_INFO } from "../../data/constants";
+import { NIC_ERROR, isValidNic, nicInput } from "./nic";
 import { RECEIPT_SCRIPT_URL, newSubmissionId, receiptScriptReady, sendWithRetry } from "./script";
 
 // A 5 MB file takes a while to go up on a phone connection, so this waits longer than the application form.
@@ -40,6 +41,7 @@ const GUIDE_STEPS = [
 
 const MESSAGES = {
   required: "இவ்விபரம் கட்டாயமானது.",
+  nic: NIC_ERROR,
   referenceNo: "மின்னஞ்சலில் வழங்கப்பட்ட உசாத்துணை இலக்கத்தைச் சரியான வடிவில் உள்ளிடவும்.",
   paidOn: "சரியான திகதியை உள்ளிடவும்.",
   fileType: "PDF, JPG அல்லது PNG கோப்பை மாத்திரம் பதிவேற்றவும்.",
@@ -47,10 +49,12 @@ const MESSAGES = {
   fixErrors: "தவறுகளைத் திருத்திய பின்னர் மீண்டும் சமர்ப்பிக்கவும்.",
   unavailable: "பற்றுச்சீட்டுப் பதிவேற்றம் தற்போது செயற்பாட்டில் இல்லை.",
   failed: "பற்றுச்சீட்டைப் பதிவேற்றுவதில் தவறு ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.",
+  duplicateNic: "இத்தேசிய அடையாள அட்டை இலக்கத்துடன் ஏற்கனவே ஒரு பற்றுச்சீட்டு கிடைக்கப்பெற்றுள்ளது. மீண்டும் பதிவேற்ற வேண்டியதில்லை. திருத்தங்கள் இருப்பின் மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
+  duplicateReferenceNo: "இவ்வுசாத்துணை இலக்கத்துடன் ஏற்கனவே ஒரு பற்றுச்சீட்டு கிடைக்கப்பெற்றுள்ளது. இலக்கத்தைச் சரிபார்க்கவும். திருத்தங்கள் இருப்பின் மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
   network: "இணைய இணைப்பில் சிக்கல் உள்ளது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
 };
 
-const initialState = { name: "", referenceNo: "", paidOn: "" };
+const initialState = { name: "", nic: "", referenceNo: "", paidOn: "" };
 
 function fileError(file) {
   if (!file) return MESSAGES.required;
@@ -62,6 +66,7 @@ function fileError(file) {
 function validate(form, file) {
   const errors = {};
   for (const key of Object.keys(initialState)) if (!form[key].trim()) errors[key] = MESSAGES.required;
+  if (form.nic && !isValidNic(form.nic)) errors.nic = MESSAGES.nic;
   if (form.referenceNo && !isValidReferenceNo(form.referenceNo)) errors.referenceNo = MESSAGES.referenceNo;
   if (form.paidOn && form.paidOn > TODAY) errors.paidOn = MESSAGES.paidOn;
   const fileProblem = fileError(file);
@@ -120,7 +125,7 @@ export default function ReceiptUpload() {
     setStatus("idle");
 
     const found = validate(form, file);
-    const firstInvalid = ["name", "referenceNo", "paidOn", "file"].find((key) => found[key]);
+    const firstInvalid = ["name", "nic", "referenceNo", "paidOn", "file"].find((key) => found[key]);
     if (firstInvalid) {
       const el = document.getElementById(`r-${firstInvalid}`);
       el?.focus({ preventScroll: true });
@@ -141,6 +146,7 @@ export default function ReceiptUpload() {
     const body = JSON.stringify({
       formType: "receipt",
       name: form.name.trim(),
+      nic: form.nic,
       referenceNo: form.referenceNo.trim(),
       paidOn: form.paidOn,
       fileName: file.name,
@@ -153,6 +159,7 @@ export default function ReceiptUpload() {
     if (!result) return fail(MESSAGES.network);
     if (!result.ok) {
       console.error("Receipt upload: the script refused the receipt.", result);
+      if (result.error === "duplicate") return fail(result.fields?.includes("nic") ? MESSAGES.duplicateNic : MESSAGES.duplicateReferenceNo);
       // Fields that aren't on this form mean the URL points at the wrong script (e.g. the membership one).
       const ownFields = (result.fields || []).filter((key) => key === "file" || key in initialState);
       return fail(ownFields.length ? MESSAGES.fixErrors : MESSAGES.failed);
@@ -226,8 +233,9 @@ export default function ReceiptUpload() {
 
           <div className="apply-grid">
             <Field label="1. முழுப்பெயர் *" id="r-name" className="apply-span-2" value={form.name} onChange={setField("name")} error={errors.name} required />
+            <Field label="2. தேசிய அடையாள அட்டை இலக்கம் *" id="r-nic" autoCapitalize="characters" value={form.nic} onChange={setField("nic", nicInput)} error={errors.nic} required />
             <Field
-              label="2. உசாத்துணை இலக்கம் *"
+              label="3. உசாத்துணை இலக்கம் *"
               id="r-referenceNo"
               inputMode="numeric"
               value={form.referenceNo}
@@ -235,11 +243,11 @@ export default function ReceiptUpload() {
               error={errors.referenceNo}
               required
             />
-            <Field label="3. கட்டணம் செலுத்திய திகதி *" id="r-paidOn" type="date" max={TODAY} value={form.paidOn} onChange={setField("paidOn")} error={errors.paidOn} required />
+            <Field label="4. கட்டணம் செலுத்திய திகதி *" id="r-paidOn" type="date" max={TODAY} value={form.paidOn} onChange={setField("paidOn")} error={errors.paidOn} required />
 
             <div className={`field apply-span-2${errors.file ? " is-invalid" : ""}`}>
               <label htmlFor="r-file">
-                4. கட்டணப் பற்றுச்சீட்டு <span className="req" aria-hidden="true">*</span>
+                5. கட்டணப் பற்றுச்சீட்டு <span className="req" aria-hidden="true">*</span>
               </label>
               {file ? (
                 <div className="receipt-file">
