@@ -82,6 +82,9 @@ const CHOICE_LABELS = {
   emailConsent: { yes: "ஆம்", no: "இல்லை" },
 };
 
+// Saved as real numbers, so the sheet right-aligns, sorts and calculates with them. Everything else is text.
+const NUMBER_FIELDS = ["admitNo", "joinedYear", "joinedGrade", "leftYear", "leftGrade", "serviceFrom", "serviceTo"];
+
 // Format checks, mirrored from src/pages/MembershipForm.jsx. Empty optional fields are skipped.
 const RULES = {
   gender: (v) => v === "male" || v === "female",
@@ -139,15 +142,19 @@ function doPost(e) {
     lock.waitLock(20000);
     try {
       const sheet = getSheet_(form);
-      if (hasApplication_(values)) {
+      if (hasApplication_(values.nic)) {
         // A resend of the submission that saved this row is a success; anyone else is told it's already there.
-        return sentKey && cache.get(sentKey) ? json_({ ok: true }) : reject_("duplicate", ["name", "nic"]);
+        return sentKey && cache.get(sentKey) ? json_({ ok: true }) : reject_("duplicate", ["nic"]);
       }
       // Remembered before the row is written, so a resend is recognised even when a step after the write fails.
       if (sentKey) cache.put(sentKey, "1", CACHE_SECONDS);
 
-      const row = [new Date()].concat(form.fields.map((f) => asText_(choiceLabel_(f[0], values[f[0]]))));
+      const row = [new Date()].concat(form.fields.map((f) => cellValue_(f[0], values[f[0]])));
       const range = sheet.getRange(sheet.getLastRow() + 1, 1, 1, row.length);
+      // Set before the values: a cell formatted as plain text would turn the numbers back into text.
+      form.fields.forEach((f, i) => {
+        if (NUMBER_FIELDS.indexOf(f[0]) !== -1) range.getCell(1, i + 2).setNumberFormat("0");
+      });
       range.setValues([row]);
       // Sheets may show only the date; set the format so the time shows too (in the spreadsheet's time zone).
       range.getCell(1, 1).setNumberFormat("dd/mm/yyyy hh:mm:ss");
@@ -173,21 +180,19 @@ function reject_(error, fields) {
 }
 
 /**
- * True when an application with the same full name and NIC number is already saved. Both tabs are
- * searched: someone who applied as an old student can't apply again as a teacher.
+ * True when an application with the same NIC number is already saved, whatever name was typed. Both tabs
+ * are searched: someone who applied as an old student can't apply again as a teacher.
  */
-function hasApplication_(values) {
+function hasApplication_(nic) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const name = comparable_(values.name);
-  const nic = comparable_(values.nic);
+  const key = nicKey_(nic);
   return Object.keys(FORMS).some((type) => {
     const form = FORMS[type];
     const sheet = ss.getSheetByName(form.sheet);
     const rows = sheet ? sheet.getLastRow() - 1 : 0; // the first row is the header
     if (rows < 1) return false;
-    const names = sheet.getRange(2, column_(form, "name"), rows, 1).getValues();
     const nics = sheet.getRange(2, column_(form, "nic"), rows, 1).getValues();
-    return nics.some((cell, i) => comparable_(cell[0]) === nic && comparable_(names[i][0]) === name);
+    return nics.some((cell) => nicKey_(cell[0]) === key);
   });
 }
 
@@ -196,9 +201,13 @@ function column_(form, key) {
   return form.fields.findIndex((f) => f[0] === key) + 2;
 }
 
-// The same answer typed with different capitals or spacing still counts as the same.
-function comparable_(value) {
-  return String(value).replace(/\s+/g, " ").trim().toLowerCase();
+// One key per person: the same person's old NIC (853400937V) and new NIC (198534000937) give the same key.
+// The new number is the old one with "19" in front, a 0 after the day of the year, and no letter.
+// Mirrored in apps-script/receipts/Code.gs.
+function nicKey_(value) {
+  const nic = String(value).toUpperCase().replace(/[^0-9VX]/g, "");
+  const old = /^(\d{2})(\d{3})(\d{4})[VX]$/.exec(nic);
+  return old ? "19" + old[1] + old[2] + "0" + old[3] : nic;
 }
 
 /**
@@ -260,8 +269,12 @@ function getSheet_(form) {
   return sheet;
 }
 
-function choiceLabel_(key, value) {
-  return (CHOICE_LABELS[key] && CHOICE_LABELS[key][value]) || value;
+// What goes in the cell. The Tamil choices come from CHOICE_LABELS, not from the applicant, so they need no
+// apostrophe; with one, the sheet's coloured dropdowns don't recognise the value.
+function cellValue_(key, value) {
+  if (!value) return "";
+  if (NUMBER_FIELDS.indexOf(key) !== -1) return Number(value);
+  return (CHOICE_LABELS[key] && CHOICE_LABELS[key][value]) || asText_(value);
 }
 
 function clean_(value) {
@@ -269,7 +282,7 @@ function clean_(value) {
 }
 
 // Leading apostrophe keeps Sheets from treating input as a formula or number
-// (so NICs and years are stored exactly as typed).
+// (so NICs and phone numbers are stored exactly as typed).
 function asText_(value) {
   return value ? "'" + value : "";
 }

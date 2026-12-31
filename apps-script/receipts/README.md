@@ -8,7 +8,7 @@ For each upload, the script:
 
 - saves the file (PDF, JPG, PNG or WebP, up to 5 MB) in the Drive folder **`receipts`**, named
   `<reference number> — <name> — <date-time>`;
-- adds a row to the `Payment Receipts` tab with the name, reference number (உசாத்துணை இலக்கம்), payment date and a link to the file;
+- adds a row to the `Payment Receipts` tab with the name, reference number (உசாத்துணை இலக்கம்), payment date, a link to the file and the NIC number;
 - emails `NOTIFY_EMAIL`, if it is set.
 
 Do this with the association's Google account, the same one that owns the membership sheet.
@@ -25,11 +25,20 @@ Do this with the association's Google account, the same one that owns the member
 5. **Connect the website.** Set the URL as `VITE_RECEIPT_SCRIPT_URL`, locally in `.env.local` (restart `npm run dev`
    afterwards) and on Cloudflare Pages for **Production** and **Preview**. Then redeploy the site.
 
+## Duplicates
+
+A receipt is refused when its NIC number or its reference number already has a row in the sheet; nothing is saved in Drive.
+The old and new formats of the same NIC (`853400937V` and `198534000937`) count as one. Rows from before the NIC field
+are recognised by the reference number only. To let a member upload again (e.g. they sent the wrong file), delete their row.
+
+The NIC column is added by itself after the sheet's last column. Don't rename its header, or the script adds a new one.
+
 ## Changing the script later
 
 After editing `Code.gs`: **Deploy → Manage deployments** → pencil → *Version:* **New version** → **Deploy**. The URL stays the same.
+Deploy the script **before** the website: the new script still accepts uploads from the old site.
 
 ## Privacy
 
-The `receipts` folder and the sheet hold members' payment details. Share them only with committee members,
+The `receipts` folder and the sheet hold members' NIC numbers and payment details. Share them only with committee members,
 never with "Anyone with the link".

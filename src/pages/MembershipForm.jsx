@@ -8,6 +8,7 @@ import SegmentedControl from "../components/ui/SegmentedControl";
 import Button from "../components/ui/Button";
 import ReceiptUpload from "../components/membership/ReceiptUpload";
 import { MEMBERSHIP_SCRIPT_URL, membershipScriptReady, newSubmissionId, sendWithRetry } from "../components/membership/script";
+import { NIC_ERROR, isValidNic, nicInput } from "../components/membership/nic";
 import { CONTACT_INFO } from "../data/constants";
 import "../styles/membership.css";
 
@@ -125,7 +126,7 @@ const PERIODS = [
 const MESSAGES = {
   required: "இவ்விபரம் கட்டாயமானது.",
   dob: "சரியான பிறந்த திகதியை உள்ளிடவும்.",
-  nic: "சரியான தேசிய அடையாள அட்டை இலக்கத்தை உள்ளிடவும் — எ.கா. 736835640V அல்லது 200328805624.",
+  nic: NIC_ERROR,
   email: "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும் — எ.கா. name@email.com.",
   phone: "சரியான இலங்கைத் தொலைபேசி இலக்கத்தை உள்ளிடவும் — 0765463456, 765463456 அல்லது +94 765463456.",
   admitNo: "சேர்விலக்கம் ஆகக்கூடியது 5 இலக்கங்களையே கொண்டிருக்கலாம்.",
@@ -136,17 +137,8 @@ const MESSAGES = {
   unavailable: `விண்ணப்பப் படிவம் தற்போது செயற்பாட்டில் இல்லை.`,
   failed: "விண்ணப்பத்தைச் சமர்ப்பிப்பதில் தவறு ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.",
   network: "இணைய இணைப்பில் சிக்கல் உள்ளது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
-  duplicate: "இம்முழுப்பெயருடனும் தேசிய அடையாள அட்டை இலக்கத்துடனும் ஏற்கனவே ஒரு விண்ணப்பம் கிடைக்கப்பெற்றுள்ளது. மீண்டும் சமர்ப்பிக்க வேண்டியதில்லை.",
+  duplicate: "இத்தேசிய அடையாள அட்டை இலக்கத்துடன் ஏற்கனவே ஒரு விண்ணப்பம் கிடைக்கப்பெற்றுள்ளது. மீண்டும் சமர்ப்பிக்க வேண்டியதில்லை. திருத்தங்கள் இருப்பின் மின்னஞ்சல் மூலம் தொடர்பு கொள்ளவும்.",
 };
-
-// Old NIC: YY + DDD + 4 digits + V/X (636835640V). New NIC: YYYY + DDD + 5 digits (200328805624).
-// DDD is the day of the birth year, plus 500 for women. Mirrored in apps-script/membership/Code.gs.
-function isValidNic(nic) {
-  const match = /^\d{2}(\d{3})\d{4}[VX]$/.exec(nic) || /^\d{4}(\d{3})\d{5}$/.exec(nic);
-  if (!match) return false;
-  const day = Number(match[1]);
-  return (day >= 1 && day <= 366) || (day >= 501 && day <= 866);
-}
 
 // Sri Lankan numbers only: 0765463456 (10 digits), 765463456 (9 digits, no leading 0) or
 // +94 765463456 (+94 in place of the 0; the space is optional). Mirrored in apps-script/membership/Code.gs.
@@ -184,9 +176,8 @@ function validate(answers, type) {
   return errors;
 }
 
-// These cap the length themselves; a maxLength attribute would truncate pasted "2003 2880 5624" before the spaces are stripped.
+// Caps the length itself; a maxLength attribute would truncate a pasted value before its spaces are stripped.
 const digitsOnly = (max) => (v) => v.replace(/\D/g, "").slice(0, max);
-const nicInput = (v) => v.toUpperCase().replace(/[^0-9VX]/g, "").slice(0, 12);
 const phoneInput = (v) => v.replace(/[^\d+ ]/g, "");
 
 function SelectOptions({ items, placeholder }) {
